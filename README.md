@@ -2,7 +2,7 @@
 
 Comprobador móvil para el Sorteo Extraordinario del 22 de diciembre. Metes tus décimos, la página consulta los resultados cada 2 minutos y te dice cuánto te ha tocado.
 
-**➡️ [Abrir la aplicación](https://n0t0ri0vs.github.io/Loter-a-Navidad-2026/)** · Versión 1.1
+**➡️ [Abrir la aplicación](https://n0t0ri0vs.github.io/Loteria-Navidad-2026/)** · Versión 1.3
 
 ## Funciones
 
@@ -73,5 +73,5 @@ Tus números se guardan solo en tu navegador y no se envían a ningún sitio: la
 ## Créditos
 
 - Datos: [pclemente/NumerosLoteriaNavidad](https://github.com/pclemente/NumerosLoteriaNavidad), a partir de RTVE
-- Fotos: Wikimedia Commons. Bombos, CarlosVdeHabsburgo (CC BY-SA 4.0); árbol, Carlos Teixidor Cadenas (CC BY-SA 4.0)
+- Fotos: Wikimedia Commons. Árbol de luces, CarlosVdeHabsburgo (CC BY-SA 4.0); árbol, Carlos Teixidor Cadenas (CC BY-SA 4.0)
 - Tipografía: Playfair Display (SIL Open Font License)
