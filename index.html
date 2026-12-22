@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5a0a14">
+<meta name="app-version" content="1.0">
+<title>Mis décimos · Navidad 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8e1220;--dark:#14070a;--card:#22100f;--gold:#f2c14e;--cream:#fff6e3;--muted:#c9a9a0;--green:#1f6b45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 50% -100px,#4a0d17,var(--dark) 70%) fixed,var(--dark);color:var(--cream);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.45;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2,.num{font-family:'Playfair Display',Georgia,serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+.hero{position:relative;height:250px;overflow:hidden;background:linear-gradient(135deg,#8e1220,#1f3b2a)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.75}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#14070af5)}
+.hero .t{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;text-align:center}
+h1{font-size:2.1rem;color:var(--gold);text-shadow:0 2px 12px #000}
+.pill{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:99px;background:#000a;border:1px solid var(--gold);font-size:.8rem;font-weight:600}
+.pill.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4a4a;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.lights{display:flex;justify-content:space-between;padding:0 6px;height:14px}
+.lights i{width:8px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--gold);box-shadow:0 0 8px currentColor;color:var(--gold);animation:blink 1.6s infinite}
+.lights i:nth-child(3n){background:#e2414f;color:#e2414f;animation-delay:.5s}
+.lights i:nth-child(3n+1){background:#4bbf7a;color:#4bbf7a;animation-delay:1s}
+.total{margin:14px 0;padding:20px 16px;border-radius:20px;text-align:center;background:linear-gradient(145deg,#f7d57a,#c8922c);color:#3a0a0f;box-shadow:0 10px 30px #0008}
+.total small{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.total .big{font-family:'Playfair Display',serif;font-weight:900;font-size:3rem;line-height:1.15}
+.total div:last-child{font-size:.85rem;font-weight:600}
+.sync{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.78rem;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:600;background:#ffffff14;color:var(--cream)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tools button{font-size:.82rem}
+.tools button.on{background:var(--green)}
+h2{font-size:1.35rem;color:var(--gold);margin:24px 0 10px}
+.ticket{position:relative;margin-bottom:12px;border-radius:14px;background:var(--cream);color:#2b0b0e;overflow:hidden;box-shadow:0 6px 18px #0007}
+.ticket .top{display:flex;justify-content:space-between;padding:6px 12px;background:var(--red);color:var(--cream);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ticket .body{padding:8px 12px 12px;text-align:center;border-top:2px dashed #c8922c}
+.ticket .num{font-size:2.9rem;font-weight:900;letter-spacing:.12em}
+.ticket .res{font-weight:800;font-size:1.05rem}
+.ticket .why{font-size:.8rem;color:#70474a}
+.ticket.win{outline:3px solid var(--gold);box-shadow:0 0 26px #f2c14eaa}
+.ticket.win .res{color:var(--green);font-size:1.5rem}
+.ticket .del{margin-top:6px;background:#0000000d;color:#7a2a30;font-size:.75rem;padding:5px 10px}
+.empty{padding:22px;border:2px dashed #ffffff30;border-radius:14px;text-align:center;color:var(--muted)}
+.prize{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin-bottom:8px;border-radius:12px;background:var(--card);border:1px solid #ffffff14}
+.prize b{display:block;font-size:.85rem}
+.prize span{font-size:.75rem;color:var(--muted)}
+.prize .num{font-size:1.6rem;color:var(--cream);letter-spacing:.08em}
+.prize.g{border-color:var(--gold);background:#3a2410}
+.prize.g .num{font-size:2rem;color:var(--gold)}
+.prize .num.pending{color:#ffffff30}
+.photo{width:100%;height:150px;object-fit:cover;border-radius:16px;margin-top:18px;display:block}
+.note{font-size:.75rem;color:var(--muted);margin-top:14px}
+a{color:var(--gold)}
+.fab{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:532px;margin:0 auto;z-index:5;padding:17px;font-size:1.1rem;font-weight:800;border-radius:18px;background:linear-gradient(145deg,#d32a3b,#8e1220);border:2px solid var(--gold);box-shadow:0 8px 24px #000a}
+dialog{margin:auto auto 0;width:100%;max-width:560px;border:0;border-radius:22px 22px 0 0;background:#2a1212;color:var(--cream);padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:94vh}
+dialog::backdrop{background:#000b}
+label{display:block;font-size:.82rem;font-weight:600;margin:12px 0 4px;color:var(--muted)}
+input{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid #ffffff25;background:#0005;color:var(--cream)}
+input:focus{outline:0;border-color:var(--gold)}
+#fNum{font-family:'Playfair Display',serif;font-size:2.6rem;text-align:center;letter-spacing:.3em}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button.on{background:var(--gold);color:#3a0a0f}
+.actions{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:18px}
+.primary{background:var(--gold);color:#3a0a0f;font-weight:800}
+.err{color:#ff8b8b;font-size:.85rem;margin-top:8px;min-height:1.2em}
+#party{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;background:#14070aee;padding:24px}
+#party.show{display:flex}
+#party .big{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;color:var(--gold)}
+.flake{position:fixed;top:-20px;z-index:10;pointer-events:none;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.flake{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img alt="Bombos de la lotería" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Bombos_de_loter%C3%ADa.jpg/960px-Bombos_de_loter%C3%ADa.jpg" onerror="this.remove()">
+  <div class="t"><h1>Mis décimos</h1><div>Sorteo de Navidad · 22 de diciembre de 2026</div><div class="pill" id="state">Conectando…</div></div>
+</header>
+<div class="lights" id="lights"></div>
+<main class="wrap">
+  <section class="total" aria-live="polite">
+    <small>¿Qué te ha tocado?</small>
+    <div class="big" id="total">0 €</div>
+    <div id="totalSub">Añade tus décimos para empezar</div>
+  </section>
+  <div class="sync"><div id="sync">Consultando…</div><button id="refresh">Actualizar</button></div>
+  <div class="tools">
+    <button id="bAlerts">🔔 Activar sonido y avisos</button>
+    <button id="bAwake">☀️ Pantalla encendida</button>
+  </div>
+
+  <h2>Mis décimos</h2>
+  <div id="tickets"></div>
+
+  <h2>Premios que han salido</h2>
+  <div id="prizes"></div>
+
+  <img class="photo" loading="lazy" alt="Árbol de Navidad en la Puerta del Sol" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/%C3%81rbol_de_Navidad_en_la_Puerta_del_Sol%2C_Madrid%2C_finales_de_2016%2C_Espa%C3%B1a.jpg/960px-%C3%81rbol_de_Navidad_en_la_Puerta_del_Sol%2C_Madrid%2C_finales_de_2016%2C_Espa%C3%B1a.jpg" onerror="this.remove()">
+
+  <p class="note">Importes brutos, antes de impuestos. Datos no oficiales (<a href="https://github.com/pclemente/NumerosLoteriaNavidad" target="_blank" rel="noopener">fuente</a>, tomados de RTVE) y pueden llegar con retraso. Contrasta antes de celebrar o tirar un décimo en <a href="https://www.loteriasyapuestas.es/es/loteria-nacional" target="_blank" rel="noopener">Loterías</a> o <a href="https://www.rtve.es/loterias/loteria-navidad/" target="_blank" rel="noopener">RTVE</a>.</p>
+  <p class="note">Fotos de Wikimedia Commons: bombos, CarlosVdeHabsburgo (CC BY-SA 4.0); árbol, Carlos Teixidor Cadenas (CC BY-SA 4.0). · Versión 1.0</p>
+</main>
+
+<button class="fab" id="add">＋ Introduce aquí tus décimos</button>
+
+<dialog id="dlg">
+  <h2 style="margin-top:0">Nuevo décimo</h2>
+  <label for="fNum">Número (5 cifras)</label>
+  <input id="fNum" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="00000">
+  <label>¿De quién es?</label>
+  <div class="seg"><button type="button" id="own" class="on">Entero mío</button><button type="button" id="shared">Compartido</button></div>
+  <div id="boxQty"><label for="fQty">¿Cuántos décimos de este número?</label><input id="fQty" type="number" inputmode="numeric" min="1" max="100" value="1"></div>
+  <div id="boxPart" hidden><label for="fPart">Tu parte en euros (de los 20 € del décimo)</label><input id="fPart" type="number" inputmode="decimal" min="0.5" max="20" step="0.5" value="10"></div>
+  <label for="fTag">Nota (opcional)</label>
+  <input id="fTag" maxlength="30" placeholder="Trabajo, familia…">
+  <div class="err" id="err"></div>
+  <div class="actions"><button type="button" id="cancel">Cerrar</button><button type="button" class="primary" id="save">Guardar décimo</button></div>
+</dialog>
+
+<div id="party"><div><div style="font-size:4rem">🎉🍾🎄</div><div>¡Te ha tocado!</div><div class="big" id="pAmount"></div><div id="pText"></div><button class="primary" id="pClose" style="margin-top:20px">Ver mis décimos</button></div></div>
+
+<script>
+"use strict";
+const API='https://api-loteria.pabloclementeperez.com/output/';
+const YEAR=2026, EVERY=120, KEY='loteria2026';
+const $=id=>document.getElementById(id);
+const eur=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2})+' €';
+const hm=d=>d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+const pad=n=>String(n).padStart(5,'0');
+
+let mem={tickets:[],results:null,seen:{}};
+try{Object.assign(mem,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+let storageOk=true;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){storageOk=false}}
+
+let lastCheck=null, failed=false, busy=false, left=EVERY;
+
+/* ---------- Premios ---------- */
+const MAJORS=[['numero1','El Gordo',400000],['numero2','Segundo premio',125000],['numero3','Tercer premio',50000],['numero4','Cuarto premio',20000],['numero5','Cuarto premio',20000]]
+  .concat([6,7,8,9,10,11,12,13].map(i=>['numero'+i,'Quinto premio',6000]));
+
+/* Importe bruto por décimo: la fuente da euros por serie (10 décimos) */
+function perDecimo(num){
+  const r=mem.results; if(!r) return 0;
+  return (Number(r.numbers[String(Number(num))])||0)/10;
+}
+/* Explicación orientativa; el importe siempre sale de la fuente */
+function reasons(num,amount){
+  const s=mem.results.summary, n=Number(num), out=[]; let known=0;
+  const add=(t,v)=>{out.push(t);known+=v};
+  MAJORS.forEach(([k,name,v])=>{if(s[k]===n)add(name,v)});
+  [['numero1','Gordo',2000],['numero2','2º',1250],['numero3','3º',960]].forEach(([k,name,v])=>{if(s[k]>=0&&Math.abs(s[k]-n)===1)add('Aproximación al '+name,v)});
+  [['numero1','Gordo'],['numero2','2º'],['numero3','3º'],['numero4','4º'],['numero5','4º']].forEach(([k,name])=>{if(s[k]>=0&&s[k]!==n&&Math.floor(s[k]/100)===Math.floor(n/100))add('Centena del '+name,100)});
+  [['numero1','Gordo'],['numero2','2º'],['numero3','3º']].forEach(([k,name])=>{if(s[k]>=0&&s[k]!==n&&s[k]%100===n%100)add('Dos últimas cifras del '+name,100)});
+  if(s.numero1>=0&&s.numero1!==n&&s.numero1%10===n%10)add('Reintegro',20);
+  const rest=Math.round((amount-known)*100)/100;
+  if(rest===100)out.push('Pedrea'); else if(rest>0)out.push('Otros premios');
+  return out.join(' + ');
+}
+const stake=t=>t.shared?t.part:20*t.qty;
+const prizeOf=t=>Math.round(perDecimo(t.num)*(t.shared?t.part/20:t.qty)*100)/100;
+
+/* ---------- Pintado ---------- */
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function render(){
+  const box=$('tickets'); box.replaceChildren();
+  let total=0, played=0;
+  if(!mem.tickets.length) box.append(el('div','empty','Todavía no has metido ningún décimo. Pulsa el botón rojo de abajo.'));
+  mem.tickets.forEach(t=>{
+    const p=prizeOf(t); total+=p; played+=stake(t);
+    const c=el('article','ticket'+(p>0?' win':''));
+    const top=el('div','top');
+    top.append(el('span','',t.shared?'Compartido · tu parte '+eur(t.part):(t.qty>1?t.qty+' décimos':'1 décimo')),el('span','',t.tag||'Navidad 2026'));
+    const b=el('div','body');
+    b.append(el('div','num',t.num));
+    b.append(el('div','res',p>0?eur(p):(mem.results?'Sin premio de momento':'Esperando premios')));
+    if(p>0) b.append(el('div','why',reasons(t.num,perDecimo(t.num))));
+    const del=el('button','del','Borrar');
+    let armed=false;
+    del.onclick=()=>{ if(!armed){armed=true;del.textContent='Toca otra vez para borrar';setTimeout(()=>{armed=false;del.textContent='Borrar'},3000);return}
+      mem.tickets=mem.tickets.filter(x=>x.id!==t.id);delete mem.seen[t.id];persist();render()};
+    b.append(del); c.append(top,b); box.append(c);
+  });
+  $('total').textContent=eur(Math.round(total*100)/100);
+  $('totalSub').textContent=mem.tickets.length?'Bruto · has jugado '+eur(played):'Añade tus décimos para empezar';
+
+  const pz=$('prizes'); pz.replaceChildren();
+  MAJORS.forEach(([k,name,v],i)=>{
+    const val=mem.results?mem.results.summary[k]:-1;
+    const row=el('div','prize'+(i===0?' g':'')), l=el('div');
+    l.append(el('b','',name),el('span','',eur(v)+' al décimo'));
+    row.append(l,el('div','num'+(val>=0?'':' pending'),val>=0?pad(val):'·····'));
+    pz.append(row);
+  });
+  renderStatus();
+}
+function renderStatus(){
+  const r=mem.results, pill=$('state'), started=Date.now()>=Date.parse('2026-12-22T09:00:00+01:00');
+  pill.className='pill';
+  if(r&&r.summary.status>=2) pill.textContent='Sorteo terminado';
+  else if(r){pill.textContent='En directo';pill.classList.add('live')}
+  else pill.textContent=started?'Sorteo en marcha · esperando el primer premio grande':'El sorteo empieza a las 9:00';
+  let s=failed?'⚠️ Sin conexión con la fuente. ':'';
+  s+=lastCheck?'Revisado '+hm(lastCheck)+' · próxima en '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Consultando…';
+  if(r&&r.summary.timestamp) s+=' · datos de las '+hm(new Date(r.summary.timestamp*1000));
+  if(!storageOk) s+=' · ⚠️ Este navegador no guarda tus décimos';
+  $('sync').textContent=s;
+}
+
+/* ---------- Consulta ---------- */
+async function getJson(name){
+  const c=new AbortController(), to=setTimeout(()=>c.abort(),20000);
+  try{const res=await fetch(API+name+'?t='+Date.now(),{cache:'no-store',signal:c.signal});if(!res.ok)throw new Error(res.status);return await res.json()}
+  finally{clearTimeout(to)}
+}
+async function check(){
+  if(busy)return; busy=true;
+  try{
+    const [summary,numbers]=await Promise.all([getJson('LoteriaNavidadResumen.json'),getJson('LoteriaNavidad.json')]);
+    /* Solo se aceptan datos del año en curso: antes del sorteo la fuente sirve los de 2025 */
+    if(Number(summary.year)===YEAR&&Number(numbers.year)===YEAR){mem.results={summary,numbers};persist()}
+    failed=false;
+  }catch(e){failed=true}
+  lastCheck=new Date(); left=EVERY; busy=false;
+  render(); announce();
+}
+
+/* ---------- Avisos ---------- */
+let audio=null, swReg=null;
+function chime(){
+  if(!audio)return;
+  [523,659,784,1047,784,1047].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.18;
+    o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.36)});
+}
+function announce(){
+  const news=mem.tickets.filter(t=>prizeOf(t)>(mem.seen[t.id]||0));
+  if(!news.length)return;
+  news.forEach(t=>mem.seen[t.id]=prizeOf(t)); persist();
+  const sum=news.reduce((a,t)=>a+prizeOf(t),0), text='Número '+news.map(t=>t.num).join(', ');
+  $('pAmount').textContent=eur(sum); $('pText').textContent=text; $('party').classList.add('show');
+  chime(); navigator.vibrate&&navigator.vibrate([300,150,300,150,600]);
+  if(swReg&&self.Notification&&Notification.permission==='granted')
+    swReg.showNotification('🎉 ¡Te ha tocado! '+eur(sum),{body:text,tag:'premio'}).catch(()=>{});
+}
+$('bAlerts').onclick=async()=>{
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume()}catch(e){}
+  let perm='';
+  try{if(self.Notification)perm=await Notification.requestPermission()}catch(e){}
+  chime(); navigator.vibrate&&navigator.vibrate(200);
+  $('bAlerts').classList.add('on');
+  $('bAlerts').textContent=perm==='granted'?'🔔 Avisos activados':'🔔 Sonido activado';
+};
+let lock=null, wantAwake=false;
+async function awake(){
+  try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);return true}catch(e){return false}
+}
+$('bAwake').onclick=async()=>{
+  wantAwake=!wantAwake;
+  if(wantAwake){wantAwake=await awake()} else if(lock){lock.release()}
+  $('bAwake').classList.toggle('on',wantAwake);
+  $('bAwake').textContent=wantAwake?'☀️ No se apagará':'☀️ Pantalla encendida';
+};
+
+/* ---------- Formulario ---------- */
+let shared=false;
+function setShared(v){shared=v;$('own').classList.toggle('on',!v);$('shared').classList.toggle('on',v);$('boxQty').hidden=v;$('boxPart').hidden=!v}
+$('own').onclick=()=>setShared(false);
+$('shared').onclick=()=>setShared(true);
+$('fNum').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5);$('err').textContent=''};
+$('add').onclick=()=>{$('fNum').value='';$('fTag').value='';$('fQty').value=1;$('fPart').value=10;$('err').textContent='';setShared(false);$('dlg').showModal();$('fNum').focus()};
+$('cancel').onclick=()=>$('dlg').close();
+$('save').onclick=()=>{
+  const num=$('fNum').value, qty=Number($('fQty').value), part=Number(String($('fPart').value).replace(',','.'));
+  if(!/^\d{5}$/.test(num))return $('err').textContent='El número tiene que tener 5 cifras.';
+  if(!shared&&!(Number.isInteger(qty)&&qty>=1&&qty<=100))return $('err').textContent='Indica entre 1 y 100 décimos.';
+  if(shared&&!(part>0&&part<=20))return $('err').textContent='Tu parte tiene que estar entre 0 y 20 €.';
+  mem.tickets.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),num,shared,qty:shared?1:qty,part:shared?part:20,tag:$('fTag').value.trim()});
+  persist(); $('dlg').close(); render(); announce();
+};
+$('pClose').onclick=()=>{$('party').classList.remove('show');$('tickets').scrollIntoView({behavior:'smooth'})};
+$('refresh').onclick=check;
+
+/* ---------- Arranque ---------- */
+/* El navegador móvil no siempre muestra este aviso; por eso además se guarda todo */
+addEventListener('beforeunload',e=>{if(mem.tickets.length){e.preventDefault();e.returnValue=''}});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){check();if(wantAwake&&!lock)awake()}});
+addEventListener('online',check);
+setInterval(()=>{if(lastCheck){left=Math.max(0,EVERY-Math.floor((Date.now()-lastCheck)/1000));if(left===0)check();else renderStatus()}},1000);
+for(let i=0;i<18;i++)$('lights').append(el('i'));
+for(let i=0;i<14;i++){const f=el('div','flake','❄');f.style.left=Math.random()*100+'vw';f.style.fontSize=8+Math.random()*12+'px';f.style.animationDuration=9+Math.random()*12+'s';f.style.animationDelay=-Math.random()*20+'s';document.body.append(f)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>swReg=r).catch(()=>{});
+render(); check();
+</script>
+</body>
+</html>

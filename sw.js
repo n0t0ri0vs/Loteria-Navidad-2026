@@ -1,0 +1,2 @@
+/* v1.0 · solo para mostrar avisos y volver a la página al tocarlos */
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});
